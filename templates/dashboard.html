@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .profile-icon {
+            background: #764ba2;
+            color: white;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            font-size: 32px;
+            margin: 0 auto 1.5rem;
+            font-weight: bold;
+        }
+        h1 { color: #333; margin: 0; font-size: 24px; }
+        p { color: #666; margin: 10px 0 25px; }
+        .btn-logout {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff4757;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-logout:hover {
+            transform: scale(1.05);
+            background-color: #ff6b81;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="profile-icon">{{ current_user.username[0] | upper }}</div>
+        <h1>Welcome Back, {{ current_user.username }}!</h1>
+        <p>You have successfully accessed your secure dashboard.</p>
+        <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+</body>
+</html>
